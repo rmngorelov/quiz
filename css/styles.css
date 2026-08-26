@@ -39,6 +39,16 @@ body {
   background-color: #c53030;
 }
 
+#restore-banner {
+  margin-bottom: 15px;
+  padding: 12px 15px;
+  background-color: #c6f6d5;
+  color: #22543d;
+  border-radius: 8px;
+  font-size: 0.95em;
+  text-align: center;
+}
+
 #progress-container {
   margin-bottom: 25px;
   padding: 15px;

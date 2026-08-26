@@ -40,8 +40,7 @@ class Quiz {
             }
         } catch (error) {
             console.error('Error loading questions:', error);
-            // Alert the user about loading error
-            alert('Failed to load questions. Please refresh the page.');
+            this.loadError = error;
         }
     }
     

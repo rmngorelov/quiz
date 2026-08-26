@@ -8,6 +8,14 @@ document.addEventListener("DOMContentLoaded", async () => {
   await quiz.loadQuestions();
 
   const questionText = document.getElementById("question-text");
+  if (quiz.loadError) {
+    const isFileProtocol = window.location.protocol === "file:";
+    questionText.textContent = isFileProtocol
+      ? "Couldn't load the quiz questions because the page was opened directly as a file. Please serve this folder with a local web server (e.g. `npx http-server` or `python3 -m http.server`) and open it via http://localhost instead."
+      : "Couldn't load the quiz questions. Please check your connection and refresh the page.";
+    return;
+  }
+
   const choicesContainer = document.getElementById("choices-container");
   const feedbackContainer = document.getElementById("feedback-container");
   const feedbackText = document.getElementById("feedback-text");
@@ -19,10 +27,18 @@ document.addEventListener("DOMContentLoaded", async () => {
   const continueBtn = document.getElementById("continue-btn");
   const resetBtn = document.getElementById("reset-btn");
   const clearDataBtn = document.getElementById("clear-data-btn");
+  const restoreBanner = document.getElementById("restore-banner");
 
-  // Show clear data button if we restored from saved state
+  // Show clear data button and a confirmation banner if we restored from saved state
   if (hasSavedState) {
     clearDataBtn.style.display = "block";
+
+    const stats = quiz.getSessionStats();
+    restoreBanner.textContent = `Welcome back! Restored your progress: ${stats.masteredQuestions}/${stats.totalQuestions} questions mastered.`;
+    restoreBanner.style.display = "block";
+    setTimeout(() => {
+      restoreBanner.style.display = "none";
+    }, 6000);
   }
 
   function updateProgress() {
@@ -73,18 +89,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
   }
 
-  function displayQuestion() {
-    if (quiz.isInChallengeMode && quiz.isChallengeCompleted()) {
-      showChallengeComplete();
-      return;
-    }
-
-    const question = quiz.getNextQuestion();
-    if (!question) {
-      showSessionSummary();
-      return;
-    }
-
+  function renderQuestion(question) {
     questionText.textContent = question.text;
     choicesContainer.innerHTML = "";
 
@@ -101,6 +106,39 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     // Save state when displaying a question
     quiz.saveState();
+  }
+
+  function displayQuestion() {
+    if (quiz.isInChallengeMode && quiz.isChallengeCompleted()) {
+      showChallengeComplete();
+      return;
+    }
+
+    const question = quiz.getNextQuestion();
+    if (!question) {
+      showSessionSummary();
+      return;
+    }
+
+    renderQuestion(question);
+  }
+
+  // On page load, resume the exact question the user was on instead of
+  // jumping to a new random one, so a refresh doesn't feel like lost progress.
+  function resumeQuestion() {
+    const pool = quiz.isInChallengeMode
+      ? quiz.challengedQuestions
+      : quiz.activeQuestions;
+
+    if (!quiz.currentQuestion || !pool.includes(quiz.currentQuestion)) {
+      return false;
+    }
+
+    quiz.currentQuestion.shuffledChoices = quiz.shuffleArray([
+      ...quiz.currentQuestion.choices,
+    ]);
+    renderQuestion(quiz.currentQuestion);
+    return true;
   }
 
   function playSound(isCorrect) {
@@ -206,5 +244,9 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
   });
 
-  displayQuestion();
+  if (quiz.isInChallengeMode && quiz.isChallengeCompleted()) {
+    showChallengeComplete();
+  } else if (!resumeQuestion()) {
+    displayQuestion();
+  }
 });
