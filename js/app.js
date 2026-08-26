@@ -28,6 +28,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   const resetBtn = document.getElementById("reset-btn");
   const clearDataBtn = document.getElementById("clear-data-btn");
   const restoreBanner = document.getElementById("restore-banner");
+  const nextQuestionBtn = document.getElementById("next-question-btn");
 
   // Show clear data button and a confirmation banner if we restored from saved state
   if (hasSavedState) {
@@ -170,10 +171,6 @@ document.addEventListener("DOMContentLoaded", async () => {
       }
       button.disabled = true;
     });
-
-    setTimeout(() => {
-      displayQuestion();
-    }, 5000);
   }
 
   function showChallengeComplete() {
@@ -227,6 +224,10 @@ document.addEventListener("DOMContentLoaded", async () => {
   resetBtn.addEventListener("click", () => {
     quiz.resetSession();
     sessionSummary.style.display = "none";
+    displayQuestion();
+  });
+
+  nextQuestionBtn.addEventListener("click", () => {
     displayQuestion();
   });
 
