@@ -2,50 +2,29 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Study Quiz</title>
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>Hangul Line</title>
+    <meta
+      name="description"
+      content="Ride a Seoul subway line through 100 Korean words. Read each word, find it, then build it from its letters to earn a stamp at every stop."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Gothic+A1:wght@500;700;800&display=swap"
+    />
     <link rel="stylesheet" href="css/styles.css" />
   </head>
   <body>
-    <div class="container">
-      <div id="quiz-container">
-        <div id="header-controls">
-          <button id="clear-data-btn" style="display: none">
-            Clear Saved Data
-          </button>
-        </div>
-        <div id="restore-banner" style="display: none"></div>
-        <div id="progress-container">
-          <div id="progress-info">
-            <span id="progress-text">Question Progress: </span>
-            <span id="mastery-text">Mastered: </span>
-          </div>
-          <div id="progress-bar-container">
-            <div id="progress-bar" class="progress-fill"></div>
-          </div>
-        </div>
+    <main id="view" tabindex="-1">
+      <p class="loading">Loading the words…</p>
+    </main>
+    <p id="announcer" class="visually-hidden" aria-live="polite"></p>
 
-        <div id="question-container">
-          <p id="question-text"></p>
-          <div id="choices-container"></div>
-        </div>
-
-        <div id="feedback-container" style="display: none">
-          <p id="feedback-text"></p>
-          <p id="streak-text"></p>
-          <button id="next-question-btn">Next Question</button>
-        </div>
-
-        <div id="session-summary" style="display: none">
-          <h2>Session Complete!</h2>
-          <div id="summary-stats"></div>
-          <button id="continue-btn">Continue Studying</button>
-          <button id="reset-btn">Start New Session</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- Audio elements -->
     <audio id="correct-sound" src="sounds/correct.mp3" preload="auto"></audio>
     <audio
       id="incorrect-sound"
@@ -53,6 +32,8 @@
       preload="auto"
     ></audio>
 
+    <script src="js/hangul.js"></script>
+    <script src="js/art.js"></script>
     <script src="js/quiz.js"></script>
     <script src="js/app.js"></script>
   </body>

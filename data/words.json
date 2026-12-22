@@ -1,0 +1,204 @@
+{
+  "stops": [
+    {
+      "id": "seoul-station",
+      "korean": "서울역",
+      "english": "Seoul Station",
+      "theme": "Hellos and goodbyes",
+      "about": "Trains come and go here all day, so everyone is saying hello or goodbye.",
+      "color": "#0052A4",
+      "words": [
+        { "korean": "안녕하세요", "english": "hello", "alsoAccept": ["hi", "good morning"] },
+        { "korean": "안녕히 계세요", "english": "goodbye (to someone staying)", "note": "Say this when you are the one leaving." },
+        { "korean": "안녕히 가세요", "english": "goodbye (to someone leaving)", "note": "Say this when the other person is leaving." },
+        { "korean": "감사합니다", "english": "Thank you", "alsoAccept": ["thanks"] },
+        { "korean": "미안합니다", "english": "I'm sorry", "alsoAccept": ["sorry"] },
+        { "korean": "실례합니다", "english": "Excuse me" },
+        { "korean": "괜찮아요", "english": "It's okay; I'm fine; no thanks", "alsoAccept": ["ok", "okay", "fine", "it's ok", "it's alright"] },
+        { "korean": "잠깐만요", "english": "Wait a moment; just a minute", "alsoAccept": ["one moment", "hold on", "just a moment"] },
+        { "korean": "네", "english": "yes", "alsoAccept": ["yeah", "yep"] },
+        { "korean": "아니요", "english": "no" }
+      ]
+    },
+    {
+      "id": "bukchon",
+      "korean": "북촌",
+      "english": "Bukchon Village",
+      "theme": "Me, you and family",
+      "about": "A neighborhood of old wooden houses called hanok, where families have lived for hundreds of years.",
+      "color": "#EF7C1C",
+      "words": [
+        { "korean": "나", "english": "I, me (casual)", "alsoAccept": ["me"], "note": "For friends and family. With grown-ups, use 저." },
+        { "korean": "너", "english": "you (casual)" },
+        { "korean": "우리", "english": "we, us, our" },
+        { "korean": "저는", "english": "I (polite); as for me", "alsoAccept": ["I am"], "note": "The polite way to say I. Use it with grown-ups." },
+        { "korean": "내가", "english": "I (casual, as the subject)", "note": "나 changes to 내 before 가." },
+        { "korean": "친구", "english": "friend" },
+        { "korean": "친구의", "english": "friend's; of a friend", "note": "의 works like 's in English." },
+        { "korean": "가족", "english": "family", "alsoAccept": ["my family"] },
+        { "korean": "친척", "english": "relative (family member)" },
+        { "korean": "사촌", "english": "cousin" }
+      ]
+    },
+    {
+      "id": "dongdaemun",
+      "korean": "동대문",
+      "english": "Dongdaemun",
+      "theme": "Classroom things",
+      "about": "There is a whole street of toy and stationery shops near this big old gate.",
+      "color": "#00A5DE",
+      "words": [
+        { "korean": "가위", "english": "scissors" },
+        { "korean": "자", "english": "ruler" },
+        { "korean": "풀", "english": "glue (also: grass)", "alsoAccept": ["grass", "glue stick"] },
+        { "korean": "의자", "english": "chair" },
+        { "korean": "책상", "english": "desk" },
+        { "korean": "문", "english": "door", "alsoAccept": ["gate"] },
+        { "korean": "종이", "english": "paper" },
+        { "korean": "연필", "english": "pencil" },
+        { "korean": "시계", "english": "clock; watch", "alsoAccept": ["a watch"] },
+        { "korean": "숙제", "english": "homework", "alsoAccept": ["home work"] }
+      ]
+    },
+    {
+      "id": "gyeongbokgung",
+      "korean": "경복궁",
+      "english": "Gyeongbokgung Palace",
+      "theme": "Days and time",
+      "about": "The painting behind the king's throne shows the sun and the moon together over five mountains.",
+      "color": "#E6186C",
+      "words": [
+        { "korean": "월요일", "english": "Monday", "note": "월 is the moon. Monday is moon day." },
+        { "korean": "화요일", "english": "Tuesday", "note": "화 is fire." },
+        { "korean": "수요일", "english": "Wednesday", "note": "수 is water." },
+        { "korean": "목요일", "english": "Thursday", "note": "목 is tree or wood." },
+        { "korean": "금요일", "english": "Friday", "note": "금 is gold." },
+        { "korean": "토요일", "english": "Saturday", "note": "토 is earth or soil." },
+        { "korean": "일요일", "english": "Sunday", "note": "일 is the sun. Sunday is sun day." },
+        { "korean": "주말", "english": "weekend" },
+        { "korean": "시간", "english": "time; hour" },
+        { "korean": "다음", "english": "next", "alsoAccept": ["the next"] }
+      ]
+    },
+    {
+      "id": "hongdae",
+      "korean": "홍대",
+      "english": "Hongdae",
+      "theme": "Things you do",
+      "about": "Singers and dancers perform on the street here. There is always something to do.",
+      "color": "#00A84D",
+      "words": [
+        { "korean": "가다", "english": "to go" },
+        { "korean": "오다", "english": "to come" },
+        { "korean": "보다", "english": "to see, to look, to watch" },
+        { "korean": "놀다", "english": "to play, to hang out" },
+        { "korean": "하다", "english": "to do" },
+        { "korean": "말하다", "english": "to speak, to say, to talk" },
+        { "korean": "먹다", "english": "to eat" },
+        { "korean": "사용하다", "english": "to use", "alsoAccept": ["to use something"] },
+        { "korean": "생각하다", "english": "to think" },
+        { "korean": "공부", "english": "study; studying", "alsoAccept": ["to study"], "note": "공부하다 = to study." }
+      ]
+    },
+    {
+      "id": "gwangjang",
+      "korean": "광장시장",
+      "english": "Gwangjang Market",
+      "theme": "Like it, want it, need it",
+      "about": "A huge food market. Point at something tasty and say 주세요!",
+      "color": "#996CAC",
+      "words": [
+        { "korean": "좋아요", "english": "(I) like it; it's good" },
+        { "korean": "안좋아요", "english": "(I) don't like it; it's not good", "note": "안 in front means not." },
+        { "korean": "싫어요", "english": "(I) don't like it; I don't want to" },
+        { "korean": "있어요", "english": "there is; (I) have it", "alsoAccept": ["I have", "have", "exists"], "note": "The opposite is 없어요." },
+        { "korean": "없어요", "english": "there isn't; (I) don't have it", "alsoAccept": ["I don't have", "don't have"], "note": "The opposite is 있어요." },
+        { "korean": "주세요", "english": "please give (me)", "alsoAccept": ["give me please", "please"] },
+        { "korean": "필요하다", "english": "to need; to be necessary", "alsoAccept": ["to be needed"] },
+        { "korean": "이것은", "english": "this (thing); \"this is...\"" },
+        { "korean": "적으세요", "english": "Please write (it down)" },
+        { "korean": "기뻤어요", "english": "(I) was happy, glad", "alsoAccept": ["I was happy", "I was glad"] }
+      ]
+    },
+    {
+      "id": "namsan",
+      "korean": "남산타워",
+      "english": "Namsan Tower",
+      "theme": "Questions and directions",
+      "about": "From the top you can look up, down, left and right over the whole city.",
+      "color": "#CD7C2F",
+      "words": [
+        { "korean": "누구", "english": "who" },
+        { "korean": "뭐", "english": "what (casual)" },
+        { "korean": "뭐예요?", "english": "What is it?", "note": "뭐 is what. 예요 is is." },
+        { "korean": "몇 개예요?", "english": "How many are there?" },
+        { "korean": "어디서", "english": "where; from where", "alsoAccept": ["from where", "where at"] },
+        { "korean": "저기", "english": "over there", "alsoAccept": ["there"] },
+        { "korean": "위", "english": "above; on top; up", "note": "The opposite is 아래." },
+        { "korean": "아래", "english": "below; under", "note": "The opposite is 위." },
+        { "korean": "왼쪽", "english": "left (side)", "note": "쪽 means side." },
+        { "korean": "오른쪽", "english": "right (side)", "note": "쪽 means side." }
+      ]
+    },
+    {
+      "id": "banpo",
+      "korean": "반포대교",
+      "english": "Banpo Bridge",
+      "theme": "Words that connect",
+      "about": "Bridges join two sides of a river. These words join two parts of a sentence.",
+      "color": "#747F00",
+      "words": [
+        { "korean": "그리고", "english": "and; and then" },
+        { "korean": "그런데", "english": "but; by the way" },
+        { "korean": "그래서", "english": "so; therefore" },
+        { "korean": "게다가", "english": "besides; on top of that" },
+        { "korean": "하지만", "english": "but; however", "sameAs": ["그렇지만"], "note": "그렇지만 means the same thing." },
+        { "korean": "그렇지만", "english": "but; however", "sameAs": ["하지만"], "note": "하지만 means the same thing." },
+        { "korean": "만약", "english": "if; in case" },
+        { "korean": "마지막에", "english": "at the end; finally" },
+        { "korean": "순서", "english": "order; sequence" },
+        { "korean": "번호", "english": "number" }
+      ]
+    },
+    {
+      "id": "hangang",
+      "korean": "한강공원",
+      "english": "Han River Park",
+      "theme": "How often, how much",
+      "about": "People come here to ride bikes and picnic together. Some come always, some sometimes.",
+      "color": "#BDB092",
+      "words": [
+        { "korean": "가끔", "english": "sometimes" },
+        { "korean": "보통", "english": "usually; normally" },
+        { "korean": "항상", "english": "always" },
+        { "korean": "조금", "english": "a little; a bit", "alsoAccept": ["little", "bit", "some"] },
+        { "korean": "아마도", "english": "maybe; probably" },
+        { "korean": "가장", "english": "most; the most" },
+        { "korean": "각각", "english": "each" },
+        { "korean": "모두", "english": "all; everyone", "alsoAccept": ["everybody"] },
+        { "korean": "함께", "english": "together", "sameAs": ["같이"], "note": "같이 means the same thing." },
+        { "korean": "같이", "english": "together; with; like", "note": "함께 also means together." }
+      ]
+    },
+    {
+      "id": "gwanghwamun",
+      "korean": "광화문",
+      "english": "Gwanghwamun",
+      "theme": "Big feelings, big ideas",
+      "about": "King Sejong's statue sits in this square. He had the biggest idea of all: the Korean alphabet.",
+      "color": "#D31145",
+      "words": [
+        { "korean": "두렵다", "english": "to be afraid; scared", "alsoAccept": ["to be scared"] },
+        { "korean": "걱정스럽다", "english": "to be worried" },
+        { "korean": "자랑스럽다", "english": "to be proud" },
+        { "korean": "중요하다", "english": "to be important" },
+        { "korean": "맞다", "english": "to be right; correct", "note": "The opposite is 틀리다." },
+        { "korean": "틀리다", "english": "to be wrong; incorrect", "note": "The opposite is 맞다." },
+        { "korean": "다르다", "english": "to be different" },
+        { "korean": "이해", "english": "understanding", "alsoAccept": ["to understand", "comprehension"], "note": "이해하다 = to understand." },
+        { "korean": "해결하다", "english": "to solve; to resolve" },
+        { "korean": "설득하다", "english": "to persuade; to convince" }
+      ]
+    }
+  ]
+}
