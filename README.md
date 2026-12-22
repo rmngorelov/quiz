@@ -1,20 +1,25 @@
-# Hangul Line 한글선
+# Hangul Island 한글섬
 
-A Korean vocabulary quiz dressed up as a Seoul subway line. There are 100 words
-at 10 stops. Learn every word at a stop to earn its stamp.
+A cozy island game for learning 100 Korean words. Animal neighbors teach their
+words, and every finished lesson earns a piece of clothing for your character.
 
-- **Ride a stop.** Each word is answered three ways: read it (Korean to
-  English), find it (English to Korean), then build it from its letters. A right
-  answer moves the word up a step and a wrong one moves it back.
-- **Lost & Found.** Words missed twice wait here for extra practice.
+- **Visit neighbors.** Each of the ten places has one neighbor and ten words.
+  Learn them in three steps: read them (Korean to English), find them (English to
+  Korean), then build them from their letters.
+- **Earn clothes.** Every finished step is a gift: one piece of the outfit that
+  neighbor is wearing. Finish the whole island for the golden crown.
+- **Go shopping.** Right answers earn coins to spend at the tailor shop.
+- **Dress up.** Mix clothes and colours in the closet, change hair and face any
+  time, and save pictures at the photo spot.
+- **Bottles on the beach.** Words missed twice wash up here for extra practice.
 - **Practice test.** Like the paper version: mixed-up words, typed answers, and a
-  score at the end. It has its own Korean keyboard.
+  score at the end. It has its own Korean keyboard, and prizes for high scores.
 
-Progress is saved in the browser on each device.
+Everything is saved in the browser on each device. Nothing is sent anywhere.
 
 ## Changing the words
 
-Edit `data/words.json`. Each stop has a list of words, one per line:
+Edit `data/words.json`. Each place has a list of words, one per line:
 
 ```json
 {
@@ -31,7 +36,16 @@ Edit `data/words.json`. Each stop has a list of words, one per line:
 - `note` is a short hint shown after answering.
 
 Progress is saved under the Korean spelling, so fixing a typo in `korean` starts
-that word over. A stop can hold any number of words.
+that word over. A place can hold any number of words.
+
+The same file holds what each neighbor says (`hello`, `fact`), what they wear
+(`outfit`), the three `gifts` they give, and the `prizes` for the practice test.
+
+## Adding clothes
+
+Each piece is one `add(...)` call in `js/clothes.js`: a name in English and
+Korean, a list of colours, and a small drawing. Give it a `price` to sell it in
+the shop, or put its id in a neighbor's `gifts`.
 
 ## Running it on your computer
 

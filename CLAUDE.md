@@ -4,11 +4,19 @@
 
 - `index.html`: Main HTML entry point
 - `css/styles.css`: CSS styling
-- `js/app.js`: Screens and UI interaction
-- `js/quiz.js`: Quiz logic implementation (OOP pattern), no DOM access
+- `data/words.json`: Places, neighbors, words, gifts and prizes (format described in README.md)
+- `js/quiz.js`: Learning logic (`Quiz` class): word levels, lessons, practice test. No DOM access
+- `js/wardrobe.js`: The player (`Wardrobe` class): look, owned clothes, outfit, coins. No DOM access
 - `js/hangul.js`: Splits Korean words into letters and joins them into syllable blocks
-- `js/art.js`: SVG drawings (skyline, train, stamps, icons)
-- `data/words.json`: The words, grouped into stops (format described in README.md)
+- `js/draw.js`: SVG helpers (colours, shapes, mirrored parts) that all drawings use
+- `js/character.js`: Draws the player and the animal neighbors, wearing any clothes
+- `js/clothes.js`: The clothing catalogue: names, prices, colours and drawings
+- `js/island.js`: Draws the map, buildings and backdrops, and finds walking routes
+- `js/art.js`: Icons, coins, hearts and gift boxes
+- `js/ui.js`: Shared screen pieces: elements, buttons, sounds, speech
+- `js/app.js`: Startup, moving between screens, the island and neighbor visits
+- `js/lessons.js`: Lesson, gift and practice test screens
+- `js/dressup.js`: Character maker, closet, shop and photo screens
 - `sounds/*.mp3`: Audio feedback files
 
 ## Development Commands
@@ -31,15 +39,19 @@
 - Implement state persistence with localStorage
 - Maintain semantic HTML structure
 - Create modular, single-responsibility functions
-- Separate UI logic (app.js) from business logic (quiz.js)
 - Use responsive design patterns with media queries
+
+- Keep logic (quiz.js, wardrobe.js) apart from drawings and from screens
+- All art is original SVG drawn in code; clothes share the character's 300 x 400 drawing
 
 ## Quiz App Features
 
-- Ten themed stops on a subway line, ten Korean words each
+- A cozy island with ten places; each neighbor teaches ten Korean words
 - Mastery-based learning: each word is read, found, then built from letter tiles
-- A stamp for every finished stop
-- Lost & Found: extra practice for missed words
-- Practice test in either direction, with an on-screen Korean keyboard
+- Finishing a step always earns a piece of the neighbor's outfit
+- Right answers earn coins for the tailor shop
+- A character to customize: hair, face, skin, and clothes with colour choices
+- Bottles on the beach: extra practice for missed words
+- Practice test in either direction, with an on-screen Korean keyboard and prizes
 - Audio feedback for answers, and spoken Korean where the device has a voice
 - Persistence of learning progress (words are saved by their Korean spelling)

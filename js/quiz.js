@@ -1,12 +1,13 @@
 // quiz.js
-// All the learning logic: word levels, rides, Lost & Found and the practice test.
-// Nothing in here touches the page.
+// All the learning logic: word levels, lessons, washed-up words and the practice
+// test. Nothing in here touches the page.
 
-// Each right answer moves a word up one step. After the last step it is mastered.
+// A lesson takes a place's words through one step. Finishing a step earns a gift,
+// and a word is mastered after the last one.
 const STEPS = ["read", "find", "build"];
 const MASTERED = STEPS.length;
-const RIDE_LENGTH = 10;
-// A word goes to the Lost & Found after this many misses.
+const LESSON_LENGTH = 10;
+// A word washes up on the beach, for extra practice, after this many misses.
 const MISSES_UNTIL_LOST = 2;
 const CHOICE_COUNT = 4;
 const EXTRA_TILES = 3;
@@ -109,11 +110,11 @@ function isOneSlipAway(a, b) {
 class Quiz {
   constructor(storage) {
     this.storage = storage;
-    this.storageKey = "hangulLine";
-    this.stops = [];
+    this.storageKey = "hangulIsland";
+    this.places = [];
     this.words = [];
     this.progress = {}; // korean -> { level, misses, lost }
-    this.ride = null;
+    this.lesson = null;
     this.test = null;
     this.soundOn = true;
   }
@@ -121,35 +122,43 @@ class Quiz {
   // ---------- Loading and saving ----------
 
   load(data) {
-    this.stops = data.stops;
-    this.words = data.stops.flatMap((stop) =>
-      stop.words.map((word) => ({ ...word, stopId: stop.id })),
+    this.places = data.places;
+    this.prizes = data.prizes;
+    this.words = data.places.flatMap((place) =>
+      place.words.map((word) => ({ ...word, placeId: place.id })),
     );
     this.byKorean = new Map(this.words.map((word) => [word.korean, word]));
     this.restore();
   }
 
-  restore() {
-    let saved = null;
+  readSaved(key) {
     try {
-      saved = JSON.parse(this.storage.getItem(this.storageKey));
+      return JSON.parse(this.storage.getItem(key));
     } catch (error) {
       console.error("Could not read saved progress:", error);
+      return null;
     }
+  }
+
+  restore() {
+    // The subway version of this quiz saved under another name. Its words and
+    // levels carry over.
+    const saved =
+      this.readSaved(this.storageKey) || this.readSaved("hangulLine");
     if (!saved) return;
 
     this.progress = saved.progress || {};
     this.soundOn = saved.soundOn !== false;
 
     // The word list may have been edited since the last visit, so drop anything
-    // that points at a word or stop that no longer exists.
+    // that points at a word or place that no longer exists.
     const isKnown = (korean) => this.byKorean.has(korean);
-    if (saved.ride && saved.ride.queue.every((item) => isKnown(item.korean))) {
-      const stopExists =
-        !saved.ride.stopId || Boolean(this.getStop(saved.ride.stopId));
-      this.ride = stopExists ? saved.ride : null;
+    const { lesson, test } = saved;
+    if (lesson && lesson.words.every(isKnown)) {
+      const placeExists = !lesson.placeId || this.getPlace(lesson.placeId);
+      this.lesson = placeExists ? lesson : null;
     }
-    if (saved.test && saved.test.words.every(isKnown)) this.test = saved.test;
+    if (test && test.words.every(isKnown)) this.test = test;
   }
 
   save() {
@@ -158,7 +167,7 @@ class Quiz {
         this.storageKey,
         JSON.stringify({
           progress: this.progress,
-          ride: this.ride,
+          lesson: this.lesson,
           test: this.test,
           soundOn: this.soundOn,
         }),
@@ -170,15 +179,15 @@ class Quiz {
 
   reset() {
     this.progress = {};
-    this.ride = null;
+    this.lesson = null;
     this.test = null;
     this.save();
   }
 
-  // ---------- Words and stops ----------
+  // ---------- Words and places ----------
 
-  getStop(stopId) {
-    return this.stops.find((stop) => stop.id === stopId);
+  getPlace(placeId) {
+    return this.places.find((place) => place.id === placeId);
   }
 
   getProgress(korean) {
@@ -192,108 +201,107 @@ class Quiz {
     return this.progress[korean]?.level || 0;
   }
 
-  getStopStats(stop) {
-    const levels = stop.words.map((word) => this.getLevel(word.korean));
-    const mastered = levels.filter((level) => level >= MASTERED).length;
+  getPlaceStats(place) {
+    const levels = place.words.map((word) => this.getLevel(word.korean));
+    // A step is finished once every word has passed it.
+    const finishedSteps = Math.min(MASTERED, ...levels);
     return {
       total: levels.length,
-      mastered,
-      percent: Math.round(
-        (100 * levels.reduce((sum, level) => sum + level, 0)) /
-          (levels.length * MASTERED),
-      ),
-      isStarted: levels.some((level) => level > 0),
-      hasStamp: mastered === levels.length,
+      finishedSteps,
+      // How many words have already passed the step being worked on.
+      ready: levels.filter((level) => level > finishedSteps).length,
+      isDone: finishedSteps === MASTERED,
     };
   }
 
   getOverallStats() {
-    const stats = this.stops.map((stop) => this.getStopStats(stop));
-    const steps = this.words.reduce(
-      (sum, word) => sum + this.getLevel(word.korean),
-      0,
-    );
     return {
       total: this.words.length,
-      mastered: stats.reduce((sum, stop) => sum + stop.mastered, 0),
-      stamps: stats.filter((stop) => stop.hasStamp).length,
-      percent: (100 * steps) / (this.words.length * MASTERED),
+      mastered: this.words.filter(
+        (word) => this.getLevel(word.korean) >= MASTERED,
+      ).length,
+      placesDone: this.places.filter(
+        (place) => this.getPlaceStats(place).isDone,
+      ).length,
     };
   }
 
-  getNextStop() {
-    return this.stops.find((stop) => !this.getStopStats(stop).hasStamp);
+  getNextPlace() {
+    return this.places.find((place) => !this.getPlaceStats(place).isDone);
   }
 
   getLostWords() {
     return this.words.filter((word) => this.progress[word.korean]?.lost);
   }
 
-  // ---------- Rides ----------
-
-  // A stop ride asks each unfinished word at its own step. Riding a stop that
-  // already has its stamp is a review: every word is built, and levels stay put.
-  startStopRide(stopId) {
-    const stop = this.getStop(stopId);
-    const unfinished = stop.words.filter(
-      (word) => this.getLevel(word.korean) < MASTERED,
+  // Every gift the finished steps have earned so far.
+  getEarnedGifts() {
+    const gifts = this.places.flatMap((place) =>
+      place.gifts.slice(0, this.getPlaceStats(place).finishedSteps),
     );
-    const isReview = unfinished.length === 0;
-    // Words furthest behind go first, so the whole stop moves up together.
-    const picked = shuffle(isReview ? stop.words : unfinished)
-      .sort((a, b) => this.getLevel(a.korean) - this.getLevel(b.korean))
-      .slice(0, RIDE_LENGTH);
-    this.beginRide(isReview ? "review" : "stop", stopId, shuffle(picked));
+    return this.getNextPlace() ? gifts : [...gifts, this.prizes.island];
   }
 
-  // Lost words come home after two right answers in a row: find it, then build it.
-  startLostRide() {
-    const picked = shuffle(this.getLostWords()).slice(0, RIDE_LENGTH);
-    this.beginRide("lost", null, picked);
+  // ---------- Lessons ----------
+
+  // Works on the first step that some words haven't passed. When there is none,
+  // the lesson is a review: every word is built, and levels stay put.
+  startLesson(placeId) {
+    const place = this.getPlace(placeId);
+    const { finishedSteps, isDone } = this.getPlaceStats(place);
+    const words = isDone
+      ? place.words
+      : place.words.filter(
+          (word) => this.getLevel(word.korean) === finishedSteps,
+        );
+    this.beginLesson(
+      isDone ? "review" : "place",
+      placeId,
+      words,
+      Math.min(finishedSteps, MASTERED - 1),
+    );
   }
 
-  beginRide(mode, stopId, words) {
-    this.ride = {
+  // Washed-up words come home after two right answers in a row: find it, then
+  // build it.
+  startLostLesson() {
+    this.beginLesson("lost", null, this.getLostWords(), 1);
+  }
+
+  beginLesson(mode, placeId, words, step) {
+    const picked = shuffle(words)
+      .slice(0, LESSON_LENGTH)
+      .map((word) => word.korean);
+    this.lesson = {
       mode,
-      stopId,
-      queue: words.map((word) => ({
-        korean: word.korean,
-        step: mode === "lost" ? 1 : 2,
-      })),
-      words: words.map((word) => word.korean),
+      placeId,
+      step,
+      words: picked,
+      queue: picked.map((korean) => ({ korean, step })),
       missed: [],
-      isStampEarned: false,
     };
     this.save();
   }
 
-  isRideFinished() {
-    return Boolean(this.ride) && this.ride.queue.length === 0;
+  isLessonFinished() {
+    return Boolean(this.lesson) && this.lesson.queue.length === 0;
   }
 
-  endRide() {
-    this.ride = null;
+  endLesson() {
+    this.lesson = null;
     this.save();
   }
 
-  getRidePercent() {
-    const { mode, queue, words } = this.ride;
-    const stepsPerWord = mode === "lost" ? 2 : 1;
-    const stepsLeft = queue.reduce(
-      (sum, item) => sum + (mode === "lost" ? MASTERED - item.step : 1),
-      0,
-    );
-    return 100 * (1 - stepsLeft / (words.length * stepsPerWord));
+  // How many of the lesson's words are finished.
+  getLessonDoneCount() {
+    const { words, queue } = this.lesson;
+    return words.length - queue.length;
   }
 
   getQuestion() {
-    const item = this.ride.queue[0];
+    const [item] = this.lesson.queue;
     const word = this.byKorean.get(item.korean);
-    const step =
-      this.ride.mode === "stop"
-        ? Math.min(this.getLevel(word.korean), MASTERED - 1)
-        : item.step;
-    const kind = STEPS[step];
+    const kind = STEPS[item.step];
     return {
       word,
       kind,
@@ -318,10 +326,10 @@ class Quiz {
           other.korean !== word.korean && !this.doWordsClash(word, other),
       ),
     );
-    const nearby = others.filter((other) => other.stopId === word.stopId);
-    const farAway = others.filter((other) => other.stopId !== word.stopId);
+    const nearby = others.filter((other) => other.placeId === word.placeId);
+    const farAway = others.filter((other) => other.placeId !== word.placeId);
     const wrong = [];
-    // Mostly words from the same stop, which are harder to tell apart.
+    // Mostly words from the same place, which are harder to tell apart.
     [...nearby.slice(0, 2), ...farAway, ...nearby.slice(2)].forEach((other) => {
       const isClear = wrong.every(
         (picked) => !this.doWordsClash(picked, other),
@@ -342,43 +350,40 @@ class Quiz {
   // `answer` is the Korean of the word picked or built, or null for "Show me".
   answerQuestion(question, answer) {
     const { word } = question;
-    const { ride } = this;
-    const [item] = ride.queue;
+    const { lesson } = this;
+    const item = lesson.queue.shift();
     const progress = this.getProgress(word.korean);
     const isCorrect =
       answer !== null && plainKorean(answer) === plainKorean(word.korean);
 
-    ride.queue.shift();
     if (isCorrect) {
-      if (ride.mode === "stop") {
-        progress.level = Math.min(MASTERED, progress.level + 1);
-      } else if (ride.mode === "lost") {
-        if (item.step < MASTERED - 1) {
-          ride.queue.push({ ...item, step: item.step + 1 });
-        } else {
-          progress.lost = false;
-          progress.misses = 0;
-        }
+      if (lesson.mode === "place") {
+        progress.level = Math.max(progress.level, item.step + 1);
+      } else if (lesson.mode === "lost" && item.step < MASTERED - 1) {
+        lesson.queue.push({ ...item, step: item.step + 1 });
+      } else if (lesson.mode === "lost") {
+        progress.lost = false;
+        progress.misses = 0;
       }
     } else {
       progress.misses++;
-      if (ride.mode === "stop") {
-        progress.level = Math.max(0, progress.level - 1);
-      }
-      if (ride.mode === "review" || progress.misses >= MISSES_UNTIL_LOST) {
+      if (lesson.mode === "review" || progress.misses >= MISSES_UNTIL_LOST) {
         progress.lost = true;
       }
-      if (!ride.missed.includes(word.korean)) ride.missed.push(word.korean);
-      ride.queue.push(ride.mode === "lost" ? { ...item, step: 1 } : item);
+      if (!lesson.missed.includes(word.korean)) {
+        lesson.missed.push(word.korean);
+      }
+      // The word comes back at the end of the lesson until it's right.
+      lesson.queue.push({ ...item, step: lesson.step });
     }
 
-    if (ride.queue.length === 0 && ride.mode === "stop") {
-      ride.isStampEarned = this.getStopStats(
-        this.getStop(ride.stopId),
-      ).hasStamp;
-    }
     this.save();
-    return { isCorrect, level: progress.level };
+    return {
+      isCorrect,
+      isWordDone: !lesson.queue.some((left) => left.korean === word.korean),
+      isLessonFinished: this.isLessonFinished(),
+      isPerfect: this.isLessonFinished() && lesson.missed.length === 0,
+    };
   }
 
   // ---------- Practice test ----------
@@ -488,6 +493,15 @@ class Quiz {
 
   getTestScore() {
     return this.test.marks.filter((mark) => mark.isCorrect).length;
+  }
+
+  // Prizes this test has earned. Longer tests can win better ones.
+  getTestPrizes() {
+    const { length } = this.test.words;
+    const percent = (100 * this.getTestScore()) / length;
+    return this.prizes.test
+      .filter((prize) => length >= prize.words && percent >= prize.percent)
+      .map((prize) => prize.gift);
   }
 }
 

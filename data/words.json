@@ -1,12 +1,37 @@
 {
-  "stops": [
+  "prizes": {
+    "island": "gold-crown",
+    "test": [
+      { "gift": "grad-cap", "words": 20, "percent": 80 },
+      { "gift": "star-wand", "words": 50, "percent": 90 }
+    ]
+  },
+  "shopkeeper": {
+    "animal": "magpie",
+    "name": "Kkami",
+    "korean": "까미",
+    "sound": "깍깍!",
+    "hello": "Welcome to the Magpie Tailor! Try on anything you like.",
+    "fact": "까미 comes from the word for black, and 깍깍 is how magpies call.",
+    "outfit": ["varsity", "jeans", "sneakers", "scarf"]
+  },
+  "places": [
     {
-      "id": "seoul-station",
-      "korean": "서울역",
-      "english": "Seoul Station",
+      "id": "dock",
+      "korean": "선착장",
+      "english": "Dock",
       "theme": "Hellos and goodbyes",
-      "about": "Trains come and go here all day, so everyone is saying hello or goodbye.",
-      "color": "#0052A4",
+      "color": "#93d0f7",
+      "neighbor": {
+        "animal": "otter",
+        "name": "Bori",
+        "korean": "보리",
+        "sound": "첨벙!",
+        "hello": "Boats come and go here all day, so I say a lot of hellos and goodbyes. I can teach you mine!",
+        "fact": "보리 means barley, and 첨벙 is the sound of a splash.",
+        "outfit": ["sailor-hat", "sailor-top", "sailor-skirt", "mary-janes"]
+      },
+      "gifts": ["sailor-hat", "sailor-skirt", "sailor-top"],
       "words": [
         { "korean": "안녕하세요", "english": "hello", "alsoAccept": ["hi", "good morning"] },
         { "korean": "안녕히 계세요", "english": "goodbye (to someone staying)", "note": "Say this when you are the one leaving." },
@@ -21,12 +46,21 @@
       ]
     },
     {
-      "id": "bukchon",
-      "korean": "북촌",
-      "english": "Bukchon Village",
+      "id": "village",
+      "korean": "마을",
+      "english": "Village",
       "theme": "Me, you and family",
-      "about": "A neighborhood of old wooden houses called hanok, where families have lived for hundreds of years.",
-      "color": "#EF7C1C",
+      "color": "#ffabc4",
+      "neighbor": {
+        "animal": "rabbit",
+        "name": "Somi",
+        "korean": "솜이",
+        "sound": "깡충!",
+        "hello": "My whole family lives in this house. Come in and meet everyone!",
+        "fact": "솜 means cotton, and 깡충 is the sound of a hop.",
+        "outfit": ["baessi", "jeogori", "chima", "flower-shoes"]
+      },
+      "gifts": ["baessi", "chima", "jeogori"],
       "words": [
         { "korean": "나", "english": "I, me (casual)", "alsoAccept": ["me"], "note": "For friends and family. With grown-ups, use 저." },
         { "korean": "너", "english": "you (casual)" },
@@ -41,12 +75,21 @@
       ]
     },
     {
-      "id": "dongdaemun",
-      "korean": "동대문",
-      "english": "Dongdaemun",
+      "id": "school",
+      "korean": "학교",
+      "english": "School",
       "theme": "Classroom things",
-      "about": "There is a whole street of toy and stationery shops near this big old gate.",
-      "color": "#00A5DE",
+      "color": "#ffc08a",
+      "neighbor": {
+        "animal": "puppy",
+        "name": "Kongi",
+        "korean": "콩이",
+        "sound": "멍멍!",
+        "hello": "I packed my bag three times and I still can't find my ruler. Will you help me name everything?",
+        "fact": "콩 means bean, and 멍멍 is how dogs bark in Korean.",
+        "outfit": ["backpack", "cardigan", "plaid-skirt", "socks", "mary-janes"]
+      },
+      "gifts": ["backpack", "plaid-skirt", "cardigan"],
       "words": [
         { "korean": "가위", "english": "scissors" },
         { "korean": "자", "english": "ruler" },
@@ -61,12 +104,21 @@
       ]
     },
     {
-      "id": "gyeongbokgung",
-      "korean": "경복궁",
-      "english": "Gyeongbokgung Palace",
+      "id": "clock-tower",
+      "korean": "시계탑",
+      "english": "Clock Tower",
       "theme": "Days and time",
-      "about": "The painting behind the king's throne shows the sun and the moon together over five mountains.",
-      "color": "#E6186C",
+      "color": "#c8b4f6",
+      "neighbor": {
+        "animal": "cat",
+        "name": "Nabi",
+        "korean": "나비",
+        "sound": "야옹!",
+        "hello": "I nap all day and watch the moon all night. Is it Monday or Saturday? I always forget.",
+        "fact": "나비 means butterfly. It's also a classic name for a cat, and 야옹 is meow.",
+        "outfit": ["moon-band", "night-dress", "star-slippers"]
+      },
+      "gifts": ["moon-band", "star-slippers", "night-dress"],
       "words": [
         { "korean": "월요일", "english": "Monday", "note": "월 is the moon. Monday is moon day." },
         { "korean": "화요일", "english": "Tuesday", "note": "화 is fire." },
@@ -81,12 +133,21 @@
       ]
     },
     {
-      "id": "hongdae",
-      "korean": "홍대",
-      "english": "Hongdae",
+      "id": "stage",
+      "korean": "무대",
+      "english": "Stage",
       "theme": "Things you do",
-      "about": "Singers and dancers perform on the street here. There is always something to do.",
-      "color": "#00A84D",
+      "color": "#ff9fd0",
+      "neighbor": {
+        "animal": "tiger",
+        "name": "Hoya",
+        "korean": "호야",
+        "sound": "어흥!",
+        "hello": "I sing, I dance, I eat a lot of snacks. A star does so many things in one day. Practice with me?",
+        "fact": "호야 is short for 호랑이, tiger, and 어흥 is a tiger's roar.",
+        "outfit": ["star-shades", "idol-dress", "stage-boots", "light-stick"]
+      },
+      "gifts": ["star-shades", "stage-boots", "idol-dress"],
       "words": [
         { "korean": "가다", "english": "to go" },
         { "korean": "오다", "english": "to come" },
@@ -101,12 +162,21 @@
       ]
     },
     {
-      "id": "gwangjang",
-      "korean": "광장시장",
-      "english": "Gwangjang Market",
+      "id": "market",
+      "korean": "시장",
+      "english": "Market",
       "theme": "Like it, want it, need it",
-      "about": "A huge food market. Point at something tasty and say 주세요!",
-      "color": "#996CAC",
+      "color": "#ff9c9c",
+      "neighbor": {
+        "animal": "bear",
+        "name": "Dubu",
+        "korean": "두부",
+        "sound": "냠냠!",
+        "hello": "Welcome to my strawberry stand! Tell me what you like and what you need.",
+        "fact": "두부 means tofu, and 냠냠 is yum yum.",
+        "outfit": ["strawberry-beret", "strawberry-dress", "strawberry-milk", "mary-janes"]
+      },
+      "gifts": ["strawberry-beret", "strawberry-milk", "strawberry-dress"],
       "words": [
         { "korean": "좋아요", "english": "(I) like it; it's good" },
         { "korean": "안좋아요", "english": "(I) don't like it; it's not good", "note": "안 in front means not." },
@@ -121,12 +191,21 @@
       ]
     },
     {
-      "id": "namsan",
-      "korean": "남산타워",
-      "english": "Namsan Tower",
+      "id": "lighthouse",
+      "korean": "등대",
+      "english": "Lighthouse",
       "theme": "Questions and directions",
-      "about": "From the top you can look up, down, left and right over the whole city.",
-      "color": "#CD7C2F",
+      "color": "#ffd866",
+      "neighbor": {
+        "animal": "duck",
+        "name": "Yuja",
+        "korean": "유자",
+        "sound": "꽥꽥!",
+        "hello": "Ships ask me questions all night long. Who? What? Where? Left or right? I could use a helper.",
+        "fact": "유자 is a yellow citrus fruit, and 꽥꽥 is quack quack.",
+        "outfit": ["raincoat", "rain-boots", "umbrella"]
+      },
+      "gifts": ["rain-boots", "umbrella", "raincoat"],
       "words": [
         { "korean": "누구", "english": "who" },
         { "korean": "뭐", "english": "what (casual)" },
@@ -141,12 +220,21 @@
       ]
     },
     {
-      "id": "banpo",
-      "korean": "반포대교",
-      "english": "Banpo Bridge",
+      "id": "bridge",
+      "korean": "다리",
+      "english": "Bridge",
       "theme": "Words that connect",
-      "about": "Bridges join two sides of a river. These words join two parts of a sentence.",
-      "color": "#747F00",
+      "color": "#93dfc6",
+      "neighbor": {
+        "animal": "deer",
+        "name": "Bomi",
+        "korean": "봄이",
+        "sound": "폴짝!",
+        "hello": "A bridge joins two sides of a river. These little words join two parts of a sentence.",
+        "fact": "봄 means spring, and 폴짝 is the sound of a light leap.",
+        "outfit": ["flower-crown", "petal-dress", "fairy-wings", "ballet-shoes"]
+      },
+      "gifts": ["flower-crown", "fairy-wings", "petal-dress"],
       "words": [
         { "korean": "그리고", "english": "and; and then" },
         { "korean": "그런데", "english": "but; by the way" },
@@ -161,12 +249,21 @@
       ]
     },
     {
-      "id": "hangang",
-      "korean": "한강공원",
-      "english": "Han River Park",
+      "id": "park",
+      "korean": "공원",
+      "english": "Park",
       "theme": "How often, how much",
-      "about": "People come here to ride bikes and picnic together. Some come always, some sometimes.",
-      "color": "#BDB092",
+      "color": "#ffc78f",
+      "neighbor": {
+        "animal": "squirrel",
+        "name": "Hodu",
+        "korean": "호두",
+        "sound": "오물오물!",
+        "hello": "I always bring snacks. Sometimes I share them. Usually I share a lot. Sit down!",
+        "fact": "호두 means walnut, and 오물오물 is the sound of nibbling.",
+        "outfit": ["straw-hat", "overalls", "picnic-basket", "sneakers"]
+      },
+      "gifts": ["straw-hat", "picnic-basket", "overalls"],
       "words": [
         { "korean": "가끔", "english": "sometimes" },
         { "korean": "보통", "english": "usually; normally" },
@@ -181,12 +278,21 @@
       ]
     },
     {
-      "id": "gwanghwamun",
-      "korean": "광화문",
-      "english": "Gwanghwamun",
+      "id": "library",
+      "korean": "도서관",
+      "english": "Library",
       "theme": "Big feelings, big ideas",
-      "about": "King Sejong's statue sits in this square. He had the biggest idea of all: the Korean alphabet.",
-      "color": "#D31145",
+      "color": "#9ddccf",
+      "neighbor": {
+        "animal": "haechi",
+        "name": "Haechi",
+        "korean": "해치",
+        "sound": "두둥!",
+        "hello": "In old stories, I can tell right from wrong. These are the biggest words on the island. Ready?",
+        "fact": "A 해치 is a lion-like guardian from Korean stories. 두둥 is a big drum: ta-da!",
+        "outfit": ["round-glasses", "dangui", "flower-shoes"]
+      },
+      "gifts": ["round-glasses", "flower-shoes", "dangui"],
       "words": [
         { "korean": "두렵다", "english": "to be afraid; scared", "alsoAccept": ["to be scared"] },
         { "korean": "걱정스럽다", "english": "to be worried" },
