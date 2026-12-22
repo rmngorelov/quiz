@@ -653,7 +653,7 @@ function dressUpScreens(game) {
           const file = URL.createObjectURL(blob);
           el("a", { href: file, download: "hangul-island.png" }).click();
           setTimeout(() => URL.revokeObjectURL(file), 10000);
-          status.textContent = "Saved! Look in your downloads or photos.";
+          status.textContent = "Look for it in your downloads or photos.";
         }, "image/png");
       };
       image.onerror = () => {
